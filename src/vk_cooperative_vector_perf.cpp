@@ -83,48 +83,6 @@ struct {
     { "uint64_t",   64 },
 };
 
-#define VK_NV_COOPERATIVE_VECTOR_SPEC_VERSION                        1
-#define VK_NV_COOPERATIVE_VECTOR_EXTENSION_NAME                      "VK_NV_cooperative_vector"
-
-#define VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV ((VkStructureType)1000491000)
-#define VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV  ((VkStructureType)1000491004)
-#define VK_COMPONENT_TYPE_FLOAT_E4M3_NV                              ((VkComponentTypeNV)1000491002)
-#define VK_COMPONENT_TYPE_FLOAT_E5M2_NV                              ((VkComponentTypeNV)1000491003)
-
-typedef struct VkPhysicalDeviceCooperativeVectorFeaturesNV {
-    VkStructureType                       sType;
-    void*                                 pNext;
-    VkBool32                              cooperativeVector;
-    VkBool32                              cooperativeVectorTraining;
-} VkPhysicalDeviceCooperativeVectorFeaturesNV;
-
-typedef enum VkCooperativeVectorMatrixLayoutNV {
-    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_NV = 0,
-    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_NV = 1,
-    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_NV = 2,
-    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL_NV = 3,
-    VK_COOPERATIVE_VECTOR_MATRIX_LAYOUT_MAX_ENUM_NV = 0x7FFFFFFF
-} VkCooperativeVectorMatrixLayoutNV;
-
-typedef struct VkConvertCooperativeVectorMatrixInfoNV {
-    VkStructureType                       sType;
-    void const*                           pNext;
-    size_t                                srcSize;
-    VkDeviceOrHostAddressConstKHR         srcData;
-    size_t*                               pDstSize;
-    VkDeviceOrHostAddressKHR              dstData;
-    VkComponentTypeKHR                    srcComponentType;
-    VkComponentTypeKHR                    dstComponentType;
-    uint32_t                              numRows;
-    uint32_t                              numColumns;
-    VkCooperativeVectorMatrixLayoutNV     srcLayout;
-    size_t                                srcStride;
-    VkCooperativeVectorMatrixLayoutNV     dstLayout;
-    size_t                                dstStride;
-} VkConvertCooperativeVectorMatrixInfoNV;
-
-typedef VkResult (VKAPI_PTR *PFN_vkConvertCooperativeVectorMatrixNV)(VkDevice device, const VkConvertCooperativeVectorMatrixInfoNV *pInfo);
-
 static void GetFloatExpManBits(VkComponentTypeNV dt, uint32_t &expBits, uint32_t &manBits, uint32_t &byteSize)
 {
     switch (dt) {
